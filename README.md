@@ -1,7 +1,7 @@
-# AdsCutter
+# Benji's Ads Cutter
 
-AdsCutter is a Qt 6 desktop application for Linux that cuts the ads out of
-DVB-T/T2 TV recordings **without re-encoding**. It reads MPEG transport streams
+Benji's Ads Cutter is a Qt 6 desktop application for Linux that cuts the ads
+out of DVB-T/T2 TV recordings **without re-encoding**. It reads MPEG transport streams
 (`.ts`) and Matroska (`.mkv`) files and writes Matroska. Streams are copied, so
 exporting takes seconds and the picture and sound are not degraded.
 
@@ -78,7 +78,7 @@ adscutter [--verbose] [recording.ts]
 ```
 
 You can also drop a recording on the window. The first time you open a file,
-AdsCutter indexes it, which takes one pass over the file. The index is cached,
+The program indexes it, which takes one pass over the file. The index is cached,
 so opening the same file again is quick.
 
 1. **Find the parts to keep.** Move with the arrow keys: Left/Right step one
@@ -132,6 +132,6 @@ or `none`) overrides this setting.
 
 ## License
 
-AdsCutter is released under the [MIT license](LICENSE). It uses
+Benji's Ads Cutter is released under the [MIT license](LICENSE). It uses
 [Qt](https://www.qt.io/) and [FFmpeg](https://ffmpeg.org/), which have their
 own licenses.

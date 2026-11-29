@@ -305,9 +305,9 @@ std::optional<CutListDocument> loadCutListDocument(const QString &path, QString 
         return fail(parseError.errorString());
     const QJsonObject root = json.object();
     if (root.value(QStringLiteral("format")).toString() != QStringLiteral("adscutter-cutlist"))
-        return fail(QStringLiteral("Not an AdsCutter cut list"));
+        return fail(QStringLiteral("Not an Ads Cutter cut list"));
     if (root.value(QStringLiteral("version")).toInt() > kFormatVersion)
-        return fail(QStringLiteral("Cut list written by a newer version of AdsCutter"));
+        return fail(QStringLiteral("Cut list written by a newer version of Ads Cutter"));
 
     CutListDocument doc;
     const QJsonObject media = root.value(QStringLiteral("media")).toObject();

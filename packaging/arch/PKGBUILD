@@ -1,4 +1,4 @@
-# Builds the AdsCutter release tagged v$pkgver in the git repository this
+# Builds the Benji's Ads Cutter release tagged v$pkgver in the git repository this
 # PKGBUILD lives in. To build from the server instead, set _repo to the
 # remote URL, e.g. git+ssh://forgejo@git.beniamino.eu:21022/benji/adscutter.git
 #

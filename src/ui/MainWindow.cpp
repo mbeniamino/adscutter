@@ -519,7 +519,7 @@ void MainWindow::createMenus()
 
     QMenu *helpMenu = menuBar()->addMenu(tr("&Help"));
     helpMenu->addAction(tr("&Keyboard Shortcuts"), QKeySequence::HelpContents, this, &MainWindow::showShortcuts);
-    helpMenu->addAction(tr("&About AdsCutter"), this, &MainWindow::showAbout);
+    helpMenu->addAction(tr("&About %1").arg(QApplication::applicationDisplayName()), this, &MainWindow::showAbout);
 }
 
 // --- Files ---------------------------------------------------------------------
@@ -751,11 +751,12 @@ bool MainWindow::openFile(const QString &path)
 void MainWindow::updateTitle()
 {
     if (!m_file) {
-        setWindowTitle(QStringLiteral("AdsCutter"));
+        setWindowTitle(QApplication::applicationDisplayName());
         return;
     }
-    setWindowTitle(QStringLiteral("%1%2 — AdsCutter")
-                       .arg(QFileInfo(m_file->path()).fileName(), m_cutList.isModified() ? QStringLiteral("*") : QString()));
+    setWindowTitle(QStringLiteral("%1%2 — %3")
+                       .arg(QFileInfo(m_file->path()).fileName(), m_cutList.isModified() ? QStringLiteral("*") : QString(),
+                            QApplication::applicationDisplayName()));
 }
 
 // --- Indexing ----------------------------------------------------------------
@@ -1376,7 +1377,7 @@ bool MainWindow::saveCutList(bool chooseFile)
     QString path = m_cutListPath;
     if (chooseFile || path.isEmpty()) {
         path = QFileDialog::getSaveFileName(this, tr("Save cut list"), path,
-                                            tr("AdsCutter cut lists (*.adscutter.json);;JSON files (*.json)"));
+                                            tr("Ads Cutter cut lists (*.adscutter.json);;JSON files (*.json)"));
         if (path.isEmpty())
             return false;
     }
@@ -1405,7 +1406,7 @@ bool MainWindow::saveCutList(bool chooseFile)
 void MainWindow::openCutListDialog()
 {
     const QString path = QFileDialog::getOpenFileName(this, tr("Open cut list"), QFileInfo(m_cutListPath).absolutePath(),
-                                                      tr("AdsCutter cut lists (*.adscutter.json *.json)"));
+                                                      tr("Ads Cutter cut lists (*.adscutter.json *.json)"));
     if (!path.isEmpty())
         loadCutList(path, false);
 }
@@ -1951,11 +1952,11 @@ void MainWindow::deleteRegionPreset(const QString &name)
 
 void MainWindow::showAbout()
 {
-    QMessageBox::about(this, tr("About AdsCutter"),
-                       tr("<b>AdsCutter %1</b><p>Cut ads out of TV recordings without "
+    QMessageBox::about(this, tr("About %1").arg(QApplication::applicationDisplayName()),
+                       tr("<b>%1 %2</b><p>Cut ads out of TV recordings without "
                           "re-encoding.</p><p>Released under the MIT license.</p>"
-                          "<p>Uses FFmpeg %2 and Qt %3.</p>")
-                           .arg(QApplication::applicationVersion(), QString::fromUtf8(av_version_info()),
+                          "<p>Uses FFmpeg %3 and Qt %4.</p>")
+                           .arg(QApplication::applicationDisplayName().toHtmlEscaped(), QApplication::applicationVersion(), QString::fromUtf8(av_version_info()),
                                 QString::fromUtf8(qVersion())));
 }
 

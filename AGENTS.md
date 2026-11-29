@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Notes for coding agents working on AdsCutter.
+Notes for coding agents working on Benji's Ads Cutter.
 
 ## What it is
 
-AdsCutter is a Qt 6 desktop app (Linux/Wayland) that cuts the ads out of DVB-T/T2
-TV recordings **without re-encoding**. The input is MPEG-TS or Matroska and the output
+Benji's Ads Cutter (formerly AdsCutter) is a Qt 6 desktop app (Linux/Wayland) that
+cuts the ads out of DVB-T/T2 TV recordings **without re-encoding**. The input is MPEG-TS or Matroska and the output
 is Matroska. Each kept part starts on a cut point, meaning a frame where decoding can start, and can
 end on any frame. The original requirements are in `specs`. Ad detection
 (fades/separators, watched regions, proposed cut list) is built in and runs
@@ -90,6 +90,11 @@ cd packaging/arch && makepkg -si   # Arch package of the release tag
   member variables `m_name`, 4-space indentation, `QStringLiteral` for literals, and `tr()`
   for user-visible strings.
 - Comments explain *why*, briefly, in plain English. Keep them up to date with the code.
+- The name shown to users is "Benji's Ads Cutter" (`applicationDisplayName`, the
+  desktop file, the metainfo, the man page and the README). The identifiers keep
+  `adscutter`/`AdsCutter`: the command, the package, the app_id, the AppStream ID, the
+  cut list format, the cache directory, and the application name that names the
+  settings file `~/.config/adscutter/AdsCutter.conf`. Don't rename them.
 - Persistent preferences use `QSettings` (organization `adscutter`). The environment
   variable `ADSCUTTER_HWDEC` (`auto`, `vulkan`, `vaapi`, `none`) overrides the
   hardware decoding setting.

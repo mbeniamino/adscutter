@@ -1,4 +1,4 @@
-.TH ADSCUTTER 1 "" "AdsCutter @VERSION@" "User Commands"
+.TH ADSCUTTER 1 "" "Benji's Ads Cutter @VERSION@" "User Commands"
 .SH NAME
 adscutter \- cut ads out of TV recordings without re\-encoding
 .SH SYNOPSIS
@@ -6,7 +6,7 @@ adscutter \- cut ads out of TV recordings without re\-encoding
 .RB [ \-v ]
 .RI [ file ]
 .SH DESCRIPTION
-.B AdsCutter
+.B "Benji's Ads Cutter"
 is a desktop application that removes advertising breaks from DVB\-T/T2
 television recordings.
 It reads MPEG transport streams and Matroska files and writes Matroska,

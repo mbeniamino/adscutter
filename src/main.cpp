@@ -4,6 +4,8 @@
 #include <QCommandLineParser>
 #include <QIcon>
 
+#include <cstdio>
+
 extern "C" {
 #include <libavutil/log.h>
 }
@@ -11,7 +13,11 @@ extern "C" {
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+    // The application name also names the settings file
+    // (~/.config/adscutter/AdsCutter.conf): it stays, and the display name
+    // is what users see.
     QApplication::setApplicationName(QStringLiteral("AdsCutter"));
+    QApplication::setApplicationDisplayName(QStringLiteral("Benji's Ads Cutter"));
     QApplication::setApplicationVersion(QStringLiteral(ADSCUTTER_VERSION));
     QApplication::setOrganizationName(QStringLiteral("adscutter"));
     // Used as the Wayland app_id; must match the .desktop file name.
@@ -23,12 +29,20 @@ int main(int argc, char *argv[])
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Cut ads out of TV recordings without re-encoding."));
     parser.addHelpOption();
-    parser.addVersionOption();
+    // Not addVersionOption(): it prints the application name, which stays
+    // "AdsCutter" for the settings file.
+    QCommandLineOption version(QStringLiteral("version"), QStringLiteral("Displays version information."));
+    parser.addOption(version);
     QCommandLineOption verbose({QStringLiteral("v"), QStringLiteral("verbose")},
                                QStringLiteral("Print FFmpeg diagnostics."));
     parser.addOption(verbose);
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("Recording to open."), QStringLiteral("[file]"));
     parser.process(app);
+    if (parser.isSet(version)) {
+        std::printf("%s %s\n", qPrintable(QApplication::applicationDisplayName()),
+                    qPrintable(QApplication::applicationVersion()));
+        return 0;
+    }
 
     // Broadcast recordings start mid-stream, which makes decoders complain
     // loudly about missing references. Keep FFmpeg quiet unless asked.

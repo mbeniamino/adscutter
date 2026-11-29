@@ -5,7 +5,7 @@
   <id>io.github.mbeniamino.adscutter</id>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
-  <name>AdsCutter</name>
+  <name>Benji's Ads Cutter</name>
   <summary>Cut ads out of TV recordings without re-encoding</summary>
   <summary xml:lang="it">Taglia la pubblicità dalle registrazioni TV senza ricodificare</summary>
   <developer id="io.github.mbeniamino">
@@ -13,7 +13,7 @@
   </developer>
   <description>
     <p>
-      AdsCutter removes advertising breaks from DVB-T/T2 television recordings.
+      Benji's Ads Cutter removes advertising breaks from DVB-T/T2 television recordings.
       It reads MPEG transport streams and Matroska files and writes Matroska,
       copying the streams, so exporting is fast and the picture and sound are
       not degraded.

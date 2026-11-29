@@ -55,7 +55,7 @@ fixtures = [
    ['-c:a', 'aac', '-b:a', '128k'],
    ['-f', 'mpegts', '-mpegts_flags', 'latm'],
    '1280', '720', '1.7778', []],
-  # Matroska input (e.g. a previous AdsCutter export)
+  # Matroska input (e.g. a previous Benji's Ads Cutter export)
   ['h264_aac.mkv', '1024x576',
    ['-c:v', 'libx264', '-preset', 'ultrafast', '-bf', '2', '-g', '50'],
    ['-c:a', 'aac', '-b:a', '128k'],

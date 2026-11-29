@@ -1,4 +1,4 @@
-# AUR package: builds the AdsCutter release tagged v$pkgver from GitHub.
+# AUR package: builds the Benji's Ads Cutter release tagged v$pkgver from GitHub.
 # packaging/arch/PKGBUILD builds the same tag from a local checkout.
 #
 # For a new release, after pushing the tag: set pkgver (pkgrel back to 1),
