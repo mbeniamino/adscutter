@@ -46,7 +46,8 @@ cd packaging/arch && makepkg -si   # Arch package of the release tag
     cached in `~/.cache/adscutter`, keyed by path, size and mtime.
   - Cut points: `Bitstream` classifies MPEG-2, H.264 and HEVC random-access points.
   - Decoding: `RandomAccessDecoder` (seeks to a cut point, then decodes forward, with an LRU
-    cache), `FrameServer` (worker thread, the latest request wins), `HwDecode` (Vulkan, then
+    cache; with PAFF, i.e. one packet per field as on LA7 1080i, the index has a position
+    per field and a second field's position shows its field pair's frame), `FrameServer` (worker thread, the latest request wins), `HwDecode` (Vulkan, then
     VAAPI, then software), `Deinterlace`, `FrameConverter`, `AudioDecoder`, `AudioOutput`.
   - Export: `Exporter`/`ExportJob` (one sequential pass, stream copy), `H264Splice`
     (turns cut points into IDR pictures, renumbers frame_num/POC, changes HEVC CRA to BLA),

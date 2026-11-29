@@ -418,12 +418,26 @@ std::vector<RegionResult> scanRegions(const QString &path, std::shared_ptr<const
         // the new state; when it ends, right after the last frame clearly
         // in the old one.
         const bool programmeKind = regions[r].kind == WatchRegion::Kind::VisibleInProgramme;
+        // Long undecided stretches between the coarse samples take a while
+        // to decode frame by frame: report by frames to examine, and stay
+        // cancellable.
+        const double regionStart = 0.8 + 0.2 * double(r) / double(regions.size());
+        const double regionShare = 0.2 / double(regions.size());
+        uint64_t toExamine = 0, examined = 0;
+        for (const auto &[from, to] : transitions)
+            toExamine += to - from;
         int current = initial;
         for (const auto &[from, to] : transitions) {
             const int next = 1 - current;
             const bool programmeResumes = programmeKind == (next == 1);
             uint32_t change = to;
             for (uint32_t f = to; f-- > from;) {
+                if (++examined % 16 == 0 && progress
+                    && !progress(regionStart + regionShare * double(examined) / double(toExamine))) {
+                    if (error)
+                        error->clear();
+                    return {};
+                }
                 QString ignored;
                 FramePtr fr = exact.frameAt(f, &ignored);
                 if (!fr)

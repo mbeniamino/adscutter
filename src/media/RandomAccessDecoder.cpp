@@ -127,6 +127,26 @@ void RandomAccessDecoder::store(int32_t pos, FramePtr frame)
     evict();
 }
 
+void RandomAccessDecoder::aliasSecondField(int64_t previous, int32_t next)
+{
+    // With field pictures in separate packets (PAFF, e.g. LA7 1080i) the
+    // index has a position per field, but the decoder outputs one frame per
+    // field pair, tagged with the first field's packet. The second field's
+    // position, skipped by the output, shows that same frame. Without this
+    // it could never be decoded nor cached, and every request for it would
+    // seek and decode its GOP again.
+    if (previous < m_runFirstPos || next != previous + 2)
+        return;
+    const auto first = uint32_t(previous), second = first + 1;
+    if (m_stream->displayOrder[second] != m_stream->displayOrder[first] + 1)
+        return; // not the packet right after the first field
+    auto it = m_cache.find(first);
+    if (it == m_cache.end() || !(it->second.frame->flags & AV_FRAME_FLAG_INTERLACED))
+        return;
+    // The buffers are shared, but counting them twice keeps the budget simple.
+    store(int32_t(second), FramePtr(av_frame_clone(it->second.frame.get())));
+}
+
 void RandomAccessDecoder::evict()
 {
     // Always keep at least the most recent frame.
@@ -312,6 +332,7 @@ FramePtr RandomAccessDecoder::decodeFrame(uint32_t pos, QString *error)
                 continue;
             }
             ++m_stats.decodedFrames;
+            aliasSecondField(m_lastOutput, framePos);
             m_lastOutput = std::max<int64_t>(m_lastOutput, framePos);
             FramePtr frame;
             if (m_frame->hw_frames_ctx) {
@@ -336,6 +357,10 @@ FramePtr RandomAccessDecoder::decodeFrame(uint32_t pos, QString *error)
                 return result;
             }
             store(framePos, std::move(frame));
+            if (auto it = m_cache.find(pos); framePos > int32_t(pos) && it != m_cache.end()) {
+                ++m_stats.cacheHits;
+                return FramePtr(av_frame_clone(it->second.frame.get())); // a second field
+            }
             if (framePos > int32_t(pos)) {
                 // The decoder skipped the frame (e.g. it was corrupt).
                 if (error)
@@ -347,6 +372,11 @@ FramePtr RandomAccessDecoder::decodeFrame(uint32_t pos, QString *error)
 
         if (ret == AVERROR_EOF) {
             m_runValid = false;
+            aliasSecondField(m_lastOutput, int32_t(frameCount()));
+            if (auto it = m_cache.find(pos); it != m_cache.end()) {
+                ++m_stats.cacheHits;
+                return FramePtr(av_frame_clone(it->second.frame.get()));
+            }
             if (error)
                 *error = QStringLiteral("Frame %1 could not be decoded").arg(pos);
             return nullptr;

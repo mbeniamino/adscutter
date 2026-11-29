@@ -64,6 +64,9 @@ private:
     // Returns false on error; sets m_inputDone at the end of the file.
     bool feedPacket(QString *error);
     void store(int32_t pos, FramePtr frame);
+    // Caches the frame at `previous` for the second field position between
+    // it and the next output `next`, if that is what was skipped.
+    void aliasSecondField(int64_t previous, int32_t next);
     void evict();
 
     std::shared_ptr<const PacketIndex> m_index;
