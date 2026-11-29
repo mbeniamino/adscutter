@@ -6,7 +6,7 @@
 # makepkg --printsrcinfo > .SRCINFO, and push both files to the AUR.
 
 pkgname=adscutter
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Cut ads out of DVB-T/T2 TV recordings without re-encoding'
 arch=('x86_64')
@@ -29,7 +29,7 @@ makedepends=('git' 'meson')
 checkdepends=('desktop-file-utils' 'python')
 
 source=("$pkgname::git+https://github.com/mbeniamino/adscutter.git#tag=v$pkgver")
-sha256sums=('4afdd8a19dac77f1996ddadf05bb9c74c07754280bff94ce10e1263aab5c08e6')
+sha256sums=('c47631a6ab2cd7e3209f63e238af20d7197fcfa2df810059dcdc2f8618b89664')
 
 build() {
   arch-meson "$pkgname" build
