@@ -1,5 +1,12 @@
 # Changes
 
+## 0.1.3 (2026-11-29)
+
+- The project is now called "Benji's Ads Cutter". The command, the package
+  and the settings and cache locations keep their names, so existing
+  settings, region presets and cut lists still work.
+- `--version` prints the new name.
+
 ## 0.1.2 (2026-11-29)
 
 - Fixed region detection getting stuck at 79% on recordings that send each

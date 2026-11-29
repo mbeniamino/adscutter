@@ -52,6 +52,11 @@
   </supports>
   <!-- Newest first. Add an entry for every release, matching NEWS.md. -->
   <releases>
+    <release version="0.1.3" date="2026-11-29">
+      <description>
+        <p>The project is renamed to Benji's Ads Cutter; the command, the package and the settings locations are unchanged.</p>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-11-29">
       <description>
         <p>Fixes region detection getting stuck, and frame stepping, on field-coded interlaced H.264 recordings.</p>

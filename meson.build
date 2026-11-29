@@ -1,5 +1,5 @@
 project('adscutter', 'cpp',
-  version: '0.1.2',
+  version: '0.1.3',
   license: 'MIT',
   license_files: 'LICENSE',
   meson_version: '>= 1.3.0',
