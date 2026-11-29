@@ -1,5 +1,15 @@
 # Changes
 
+## 0.1.2 (2026-11-29)
+
+- Fixed region detection getting stuck at 79% on recordings that send each
+  field of an interlaced picture separately (field-coded H.264, e.g. LA7 HD):
+  an 8-hour recording now takes seconds instead of many minutes.
+- Stepping frame by frame through such recordings no longer fails on every
+  second position.
+- The progress bar keeps moving, and Cancel works, while region detection
+  refines the changes it found.
+
 ## 0.1.1 (2026-11-25)
 
 - README with an overview, build instructions and a short guide.

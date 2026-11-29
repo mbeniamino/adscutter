@@ -52,6 +52,11 @@
   </supports>
   <!-- Newest first. Add an entry for every release, matching NEWS.md. -->
   <releases>
+    <release version="0.1.2" date="2026-11-29">
+      <description>
+        <p>Fixes region detection getting stuck, and frame stepping, on field-coded interlaced H.264 recordings.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-11-25">
       <description>
         <p>Packaging and documentation: README, AppStream metadata, an AUR package and a man page fix.</p>
